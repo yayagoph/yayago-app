@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Yayago design tokens: sage greens from the mockups, darkened where text sits on them (WCAG AA). */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #dfe7e2;
+  --color-surface: #f6f8f6;
+  --color-card: #ffffff;
+  --color-mist: #e8eeea;
+  --color-line: #d5dfd9;
+
+  --color-sage-50: #f0f5f2;
+  --color-sage-100: #e1ebe5;
+  --color-sage-200: #c4d6cb;
+  --color-sage-300: #a3bdaf;
+  --color-sage-400: #7e9a8a;
+  --color-sage-500: #5b7a69;
+  --color-sage-600: #4a6657;
+  --color-sage-700: #3a5145;
+
+  --color-ink: #2c3a36;
+  --color-ink-soft: #55635e;
+  --color-ink-faint: #6f7d78;
+
+  --color-teal: #2f7f72;
+  --color-star: #f2a93b;
+  --color-heart: #e5484d;
+}
+
+html {
+  background: var(--color-canvas);
+}
+
+body {
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
