@@ -117,7 +117,7 @@ export function WelcomeSlides() {
               key={title}
               className="bg-mist flex items-center gap-4 rounded-3xl p-5"
             >
-              <span className="bg-card text-sage-600 grid size-11 shrink-0 place-items-center rounded-2xl">
+              <span className="bg-card text-brand-600 grid size-11 shrink-0 place-items-center rounded-2xl">
                 <Icon className="size-5" aria-hidden />
               </span>
               <span>
@@ -135,7 +135,7 @@ export function WelcomeSlides() {
             key={i}
             className={cx(
               "h-2 rounded-full transition-all",
-              i === index ? "bg-sage-500 w-6" : "bg-sage-200 w-2",
+              i === index ? "bg-brand-500 w-6" : "bg-brand-200 w-2",
             )}
           />
         ))}

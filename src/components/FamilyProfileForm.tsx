@@ -196,14 +196,14 @@ export function FamilyProfileForm({
               className={cx(
                 "flex cursor-pointer items-center gap-3 rounded-2xl border p-3",
                 profile.preferredBookingType === t
-                  ? "border-sage-500 bg-sage-50"
+                  ? "border-brand-500 bg-brand-50"
                   : "border-line",
               )}
             >
               <input
                 type="radio"
                 name="preferredBookingType"
-                className="accent-sage-500"
+                className="accent-brand-500"
                 checked={profile.preferredBookingType === t}
                 onChange={() => set("preferredBookingType", t)}
               />

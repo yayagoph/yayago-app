@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5b7a69",
+  themeColor: "#04607e",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jakarta.variable} antialiased`}>
       <body className="font-sans">
-        <div className="bg-surface shadow-sage-700/5 relative mx-auto min-h-dvh max-w-md shadow-xl">
+        <div className="bg-surface shadow-brand-700/5 relative mx-auto min-h-dvh max-w-md shadow-xl">
           {children}
         </div>
         <ServiceWorkerRegistration />

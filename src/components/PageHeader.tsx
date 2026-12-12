@@ -13,7 +13,7 @@ export function BackButton({ fallbackHref = "/" }: { fallbackHref?: string }) {
       onClick={() =>
         window.history.length > 1 ? router.back() : router.push(fallbackHref)
       }
-      className="bg-card text-ink hover:bg-sage-50 grid size-10 place-items-center rounded-full shadow-sm"
+      className="bg-card text-ink hover:bg-brand-50 grid size-10 place-items-center rounded-full shadow-sm"
     >
       <ChevronLeft className="size-5" />
     </button>

@@ -17,7 +17,7 @@ export function ThreadList() {
   if (yayaIds.length === 0) {
     return (
       <Card className="p-8 text-center">
-        <MessageCircle className="text-sage-400 mx-auto size-10" aria-hidden />
+        <MessageCircle className="text-brand-400 mx-auto size-10" aria-hidden />
         <p className="mt-3 font-bold">No conversations yet</p>
         <p className="text-ink-soft mt-1 text-sm">
           Chat opens once you send a yaya a booking request.
@@ -52,7 +52,7 @@ export function ThreadList() {
                 </p>
               </div>
               <span
-                className="bg-sage-500 size-2.5 rounded-full"
+                className="bg-brand-500 size-2.5 rounded-full"
                 aria-label="Unread"
               />
             </Link>

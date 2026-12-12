@@ -47,7 +47,7 @@ export function ChatThread({ yaya }: { yaya: Yaya }) {
             <p className="text-ink-faint pt-2 text-center text-[11px]">
               Preview conversation
             </p>
-            <div className="bg-sage-500 ml-auto max-w-[80%] rounded-3xl rounded-br-md px-4 py-3 text-sm text-white">
+            <div className="bg-brand-500 ml-auto max-w-[80%] rounded-3xl rounded-br-md px-4 py-3 text-sm text-white">
               <p className="font-semibold">Booking request sent</p>
               <p className="opacity-90">
                 {BOOKING_TYPE_LABEL[latest.type]} · {formatBookingWhen(latest)}
@@ -80,7 +80,7 @@ export function ChatThread({ yaya }: { yaya: Yaya }) {
             type="submit"
             disabled
             aria-label="Send"
-            className="bg-sage-300 grid size-10 place-items-center rounded-full text-white"
+            className="bg-brand-300 grid size-10 place-items-center rounded-full text-white"
           >
             <Send className="size-4" />
           </button>

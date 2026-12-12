@@ -80,14 +80,14 @@ export function YayaProfile({ yaya }: { yaya: Yaya }) {
                 </span>
               </p>
             )}
-            <p className="text-teal mt-1 inline-flex items-center gap-1 text-sm font-medium">
+            <p className="text-accent mt-1 inline-flex items-center gap-1 text-sm font-medium">
               <MapPin className="size-4" aria-hidden /> {yaya.area}, Cebu
             </p>
           </div>
         </Card>
 
         {isVerified(yaya) && (
-          <p className="bg-sage-100 text-sage-700 rounded-2xl px-4 py-2.5 text-xs font-semibold">
+          <p className="bg-brand-100 text-brand-700 rounded-2xl px-4 py-2.5 text-xs font-semibold">
             ✓ Verified: valid ID and NBI clearance on file (sample data)
           </p>
         )}
@@ -111,7 +111,7 @@ export function YayaProfile({ yaya }: { yaya: Yaya }) {
             Chat opens once you send {firstName} a booking request.{" "}
             <Link
               href={`/yayas/${yaya.id}/book`}
-              className="text-sage-600 font-semibold underline"
+              className="text-brand-600 font-semibold underline"
             >
               Request now
             </Link>
@@ -162,7 +162,7 @@ export function YayaProfile({ yaya }: { yaya: Yaya }) {
           </ul>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {yaya.bookingTypes.map((t) => (
-              <Tag key={t} className="bg-sage-50 text-sage-700">
+              <Tag key={t} className="bg-brand-50 text-brand-700">
                 {BOOKING_TYPE_LABEL[t]}
               </Tag>
             ))}
@@ -221,7 +221,7 @@ function Stat({
     <div className="bg-mist rounded-2xl px-2 py-3">
       <dt className="sr-only">{label}</dt>
       <dd className="flex flex-col items-center gap-0.5">
-        <span className="text-sage-600" aria-hidden>
+        <span className="text-brand-600" aria-hidden>
           {icon}
         </span>
         <span className="text-sm font-bold">{value}</span>

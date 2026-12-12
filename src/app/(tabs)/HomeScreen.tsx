@@ -80,19 +80,19 @@ export function HomeScreen() {
         </Link>
       </header>
 
-      <section className="bg-sage-100 relative mt-5 overflow-hidden rounded-3xl p-5">
+      <section className="bg-brand-100 relative mt-5 overflow-hidden rounded-3xl p-5">
         <h1 className="text-ink text-2xl font-extrabold">
           {profile ? `Hi, ${profile.parentName}!` : "Hi there!"}{" "}
           <span aria-hidden>👋</span>
         </h1>
-        <p className="text-sage-700 mt-1 max-w-[60%] text-sm font-medium">
+        <p className="text-brand-700 mt-1 max-w-[60%] text-sm font-medium">
           Find a trusted yaya for your little one
         </p>
         <HeroArt className="absolute -right-2 -bottom-2 h-32" />
         {profile === null && (
           <Link
             href="/onboarding"
-            className="bg-card text-sage-700 relative mt-4 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm"
+            className="bg-card text-brand-700 relative mt-4 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm"
           >
             Set up family profile <ChevronRight className="size-3.5" />
           </Link>
@@ -122,7 +122,7 @@ export function HomeScreen() {
                 href={href}
                 className="text-ink-soft flex flex-col items-center gap-1.5 text-[11px] font-medium"
               >
-                <span className="border-line bg-card text-sage-600 grid size-12 place-items-center rounded-2xl border">
+                <span className="border-line bg-card text-brand-600 grid size-12 place-items-center rounded-2xl border">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 {label}
@@ -135,7 +135,10 @@ export function HomeScreen() {
       <section className="mt-6">
         <SectionTitle
           action={
-            <Link href="/yayas" className="text-sage-600 text-xs font-semibold">
+            <Link
+              href="/yayas"
+              className="text-brand-600 text-xs font-semibold"
+            >
               See all
             </Link>
           }
@@ -151,7 +154,7 @@ export function HomeScreen() {
 
       <details className="group bg-card mt-4 mb-4 rounded-3xl p-4 shadow-sm">
         <summary className="flex cursor-pointer list-none items-center gap-3">
-          <span className="bg-sage-100 text-sage-600 grid size-11 shrink-0 place-items-center rounded-2xl">
+          <span className="bg-brand-100 text-brand-600 grid size-11 shrink-0 place-items-center rounded-2xl">
             <ShieldCheck className="size-5" aria-hidden />
           </span>
           <span className="flex-1">
@@ -181,8 +184,8 @@ export function HomeScreen() {
 function HeroArt({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 130" aria-hidden className={className}>
-      <circle cx="110" cy="80" r="60" fill="#c4d6cb" />
-      <path d="M60 130c4-34 22-52 46-52s42 18 46 52z" fill="#7e9a8a" />
+      <circle cx="110" cy="80" r="60" fill="#b8f2fd" />
+      <path d="M60 130c4-34 22-52 46-52s42 18 46 52z" fill="#0091c1" />
       <circle cx="106" cy="52" r="20" fill="#c68642" />
       <path
         d="M86 50c0-16 10-24 20-24s22 8 22 24c-6-8-14-10-22-10s-14 2-20 10z"

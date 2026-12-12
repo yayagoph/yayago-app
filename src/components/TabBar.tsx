@@ -30,7 +30,7 @@ export function TabBar() {
                 aria-current={active ? "page" : undefined}
                 className={cx(
                   "flex flex-col items-center gap-1 py-3 text-[11px] font-medium",
-                  active ? "text-sage-600" : "text-ink-faint",
+                  active ? "text-brand-600" : "text-ink-faint",
                 )}
               >
                 <Icon className="size-5" strokeWidth={active ? 2.4 : 1.8} />

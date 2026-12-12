@@ -63,7 +63,7 @@ export function ProfileScreen() {
         <div className="space-y-4">
           <Card>
             <p className="text-xl font-extrabold">{profile.parentName}</p>
-            <p className="text-teal mt-1 inline-flex items-center gap-1 text-sm">
+            <p className="text-accent mt-1 inline-flex items-center gap-1 text-sm">
               <MapPin className="size-4" aria-hidden /> {profile.area}, Cebu
             </p>
             <p className="text-ink-soft mt-2 text-sm">
@@ -82,7 +82,7 @@ export function ProfileScreen() {
                   key={i}
                   className="bg-mist flex items-start gap-3 rounded-2xl p-3"
                 >
-                  <Baby className="text-sage-600 mt-0.5 size-5" aria-hidden />
+                  <Baby className="text-brand-600 mt-0.5 size-5" aria-hidden />
                   <div>
                     <p className="text-sm font-semibold">
                       {c.name}, {c.age} {c.age === 1 ? "yr" : "yrs"}
@@ -111,7 +111,7 @@ export function ProfileScreen() {
             </p>
             <a
               href={`tel:${profile.emergencyContact.phone}`}
-              className="text-teal mt-1 inline-flex items-center gap-1 text-sm"
+              className="text-accent mt-1 inline-flex items-center gap-1 text-sm"
             >
               <Phone className="size-4" aria-hidden />{" "}
               {profile.emergencyContact.phone}

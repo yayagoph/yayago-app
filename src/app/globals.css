@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
-/* Yayago design tokens: sage greens from the mockups, darkened where text sits on them (WCAG AA). */
+/* Yayago design tokens from the brand guide (blue colour wheel). brand-500 = primary (7:1 with white);
+   brand-400 (ocean) is for icons and accents only, never body text. ink-* pass 4.5:1 on card, surface and mist. */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #dfe7e2;
-  --color-surface: #f6f8f6;
+  --color-canvas: #e3f1f8;
+  --color-surface: #f4fbfe;
   --color-card: #ffffff;
-  --color-mist: #e8eeea;
-  --color-line: #d5dfd9;
+  --color-mist: #e6f4fa;
+  --color-line: #cfe6f0;
 
-  --color-sage-50: #f0f5f2;
-  --color-sage-100: #e1ebe5;
-  --color-sage-200: #c4d6cb;
-  --color-sage-300: #a3bdaf;
-  --color-sage-400: #7e9a8a;
-  --color-sage-500: #5b7a69;
-  --color-sage-600: #4a6657;
-  --color-sage-700: #3a5145;
+  --color-brand-50: #eef9fd;
+  --color-brand-100: #ddf5fd;
+  --color-brand-200: #b8e6f5;
+  --color-brand-300: #7fcbe6;
+  --color-brand-400: #0091c1;
+  --color-brand-500: #04607e;
+  --color-brand-600: #0b4f6c;
+  --color-brand-700: #152b57;
 
-  --color-ink: #2c3a36;
-  --color-ink-soft: #55635e;
-  --color-ink-faint: #6f7d78;
+  --color-ink: #152b57;
+  --color-ink-soft: #4a5f7a;
+  --color-ink-faint: #5b6e86;
 
-  --color-teal: #2f7f72;
+  --color-accent: #0077a3;
   --color-star: #f2a93b;
   --color-heart: #e5484d;
 }

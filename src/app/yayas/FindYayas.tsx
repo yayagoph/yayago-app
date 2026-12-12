@@ -74,7 +74,7 @@ export function FindYayas() {
       </form>
 
       <div className="bg-card mt-3 flex items-center gap-2 rounded-2xl px-4 py-2.5 shadow-sm">
-        <MapPin className="text-teal size-4.5" aria-hidden />
+        <MapPin className="text-accent size-4.5" aria-hidden />
         <label className="flex-1">
           <span className="sr-only">Area</span>
           <select

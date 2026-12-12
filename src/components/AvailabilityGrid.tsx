@@ -23,7 +23,7 @@ export function AvailabilityGrid({
                 className={cx(
                   "grid size-8 place-items-center rounded-xl",
                   available
-                    ? "bg-sage-100 text-sage-600"
+                    ? "bg-brand-100 text-brand-600"
                     : "bg-heart/10 text-heart",
                 )}
               >

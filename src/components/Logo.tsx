@@ -3,7 +3,7 @@ import { cx } from "./ui";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden className={className}>
-      <rect width="64" height="64" rx="18" fill="#5b7a69" />
+      <rect width="64" height="64" rx="18" fill="#04607e" />
       <circle cx="25" cy="24" r="8" fill="#fff" />
       <circle cx="42" cy="32" r="5.5" fill="#f6d9a8" />
       <path
@@ -18,7 +18,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cx("inline-flex items-center gap-2", className)}>
       <LogoMark className="size-8" />
-      <span className="text-sage-700 text-lg font-extrabold tracking-tight">
+      <span className="text-brand-700 text-lg font-extrabold tracking-tight">
         Yayago
       </span>
     </span>

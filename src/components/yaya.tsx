@@ -111,7 +111,7 @@ export function TrustBadgeList({ badges }: { badges: TrustBadge[] }) {
       {badges.map((b) => (
         <li
           key={b}
-          className="bg-sage-100 text-sage-700 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
+          className="bg-brand-100 text-brand-700 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
         >
           {b === "valid-id" || b === "nbi-clearance" ? (
             <BadgeCheck className="size-4" aria-hidden />
@@ -163,7 +163,7 @@ export function YayaCard({ yaya, prefer }: { yaya: Yaya; prefer?: RateType }) {
           <h3 className="text-ink truncate text-sm font-bold">{yaya.name}</h3>
           {isVerified(yaya) && (
             <BadgeCheck
-              className="text-teal size-4 shrink-0"
+              className="text-accent size-4 shrink-0"
               aria-label="Verified"
             />
           )}
@@ -175,7 +175,7 @@ export function YayaCard({ yaya, prefer }: { yaya: Yaya; prefer?: RateType }) {
         </div>
         <div className="mt-1 flex items-center gap-2 text-sm">
           <RateText yaya={yaya} prefer={prefer} />
-          <span className="text-teal inline-flex items-center gap-0.5 text-xs">
+          <span className="text-accent inline-flex items-center gap-0.5 text-xs">
             <MapPin className="size-3.5" aria-hidden />
             {yaya.area}
           </span>
@@ -211,7 +211,7 @@ export function YayaTile({ yaya }: { yaya: Yaya }) {
         <h3 className="text-ink truncate text-sm font-bold">{yaya.name}</h3>
         <Rating yaya={yaya} />
         <RateText yaya={yaya} className="mt-0.5 block text-sm" />
-        <span className="text-teal mt-0.5 inline-flex items-center gap-0.5 text-xs">
+        <span className="text-accent mt-0.5 inline-flex items-center gap-0.5 text-xs">
           <MapPin className="size-3.5" aria-hidden />
           {yaya.area}
         </span>

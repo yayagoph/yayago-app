@@ -9,13 +9,13 @@ type ButtonVariant = "primary" | "soft" | "ghost";
 
 const buttonStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-sage-500 text-white hover:bg-sage-600 active:bg-sage-700 disabled:bg-sage-300",
-  soft: "bg-sage-100 text-sage-700 hover:bg-sage-200",
-  ghost: "text-sage-600 hover:bg-sage-50",
+    "bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 disabled:bg-brand-300",
+  soft: "bg-brand-100 text-brand-700 hover:bg-brand-200",
+  ghost: "text-brand-600 hover:bg-brand-50",
 };
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed";
 
 export function Button({
   variant = "primary",
@@ -64,8 +64,8 @@ export function Chip({
       className={cx(
         "inline-flex shrink-0 items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
         active
-          ? "border-sage-500 bg-sage-500 text-white"
-          : "border-line bg-card text-ink-soft hover:border-sage-300",
+          ? "border-brand-500 bg-brand-500 text-white"
+          : "border-line bg-card text-ink-soft hover:border-brand-300",
         className,
       )}
       {...props}
@@ -123,7 +123,7 @@ export function Field({
 }
 
 export const inputClass =
-  "w-full rounded-2xl border border-line bg-card px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-sage-500 focus:outline-none focus:ring-2 focus:ring-sage-200";
+  "w-full rounded-2xl border border-line bg-card px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200";
 
 export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={cx(inputClass, props.className)} />;

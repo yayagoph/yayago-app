@@ -54,7 +54,7 @@ export function BookingForm({ yaya }: { yaya: Yaya }) {
         {profile === undefined ? null : profile === null ? (
           <Card className="text-center">
             <ClipboardList
-              className="text-sage-500 mx-auto size-8"
+              className="text-brand-500 mx-auto size-8"
               aria-hidden
             />
             <h2 className="mt-2 font-bold">
@@ -137,13 +137,15 @@ function Form({
               key={t}
               className={cx(
                 "flex cursor-pointer items-center gap-3 rounded-2xl border p-3",
-                draft.type === t ? "border-sage-500 bg-sage-50" : "border-line",
+                draft.type === t
+                  ? "border-brand-500 bg-brand-50"
+                  : "border-line",
               )}
             >
               <input
                 type="radio"
                 name="type"
-                className="accent-sage-500"
+                className="accent-brand-500"
                 checked={draft.type === t}
                 onChange={() => set({ type: t })}
               />
