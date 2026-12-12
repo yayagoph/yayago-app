@@ -9,7 +9,7 @@ type ButtonVariant = "primary" | "soft" | "ghost";
 
 const buttonStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 disabled:bg-brand-300",
+    "bg-brand-500 text-on-brand hover:bg-brand-600 active:bg-brand-700 disabled:bg-brand-300",
   soft: "bg-brand-100 text-brand-700 hover:bg-brand-200",
   ghost: "text-brand-600 hover:bg-brand-50",
 };
@@ -64,7 +64,7 @@ export function Chip({
       className={cx(
         "inline-flex shrink-0 items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
         active
-          ? "border-brand-500 bg-brand-500 text-white"
+          ? "border-brand-500 bg-brand-500 text-on-brand"
           : "border-line bg-card text-ink-soft hover:border-brand-300",
         className,
       )}

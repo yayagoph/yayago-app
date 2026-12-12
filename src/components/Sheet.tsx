@@ -35,7 +35,7 @@ export function Sheet({
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="bg-ink/40 absolute inset-0"
+        className="bg-scrim absolute inset-0"
       />
       <div
         role="dialog"

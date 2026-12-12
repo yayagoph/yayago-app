@@ -3,6 +3,7 @@
 import { Baby, MapPin, Pencil, Phone, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AppearancePicker } from "@/components/AppearancePicker";
 import { FamilyProfileForm } from "@/components/FamilyProfileForm";
 import { Button, ButtonLink, Card, SectionTitle } from "@/components/ui";
 import { repository, useFamilyProfile } from "@/data/hooks";
@@ -131,6 +132,10 @@ export function ProfileScreen() {
           )}
         </div>
       )}
+
+      <div className="mt-4">
+        <AppearancePicker />
+      </div>
 
       <div className="border-line mt-8 border-t pt-4 pb-4 text-center">
         <button

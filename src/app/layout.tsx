@@ -21,7 +21,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04607e",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#04607e" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1a33" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -29,7 +32,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} antialiased`}>
+    // data-theme is set by /theme-init.js before React loads, so React must not compare it.
+    <html
+      lang="en"
+      className={`${jakarta.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Blocking on purpose: applies a pinned light/dark theme before first paint. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
+      </head>
       <body className="font-sans">
         <div className="bg-surface shadow-brand-700/5 relative mx-auto min-h-dvh max-w-md shadow-xl">
           {children}

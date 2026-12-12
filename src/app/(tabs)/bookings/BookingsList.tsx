@@ -15,7 +15,7 @@ import {
 import type { BookingStatus } from "@/domain/types";
 
 const STATUS_STYLE: Record<BookingStatus, string> = {
-  pending: "bg-[#fdf0d8] text-[#8a5a12]",
+  pending: "bg-warn-soft text-warn",
   accepted: "bg-brand-100 text-brand-700",
   declined: "bg-heart/10 text-heart",
   cancelled: "bg-mist text-ink-faint",

@@ -1,32 +1,49 @@
 @import "tailwindcss";
 
-/* Yayago design tokens from the brand guide (blue colour wheel). brand-500 = primary (7:1 with white);
-   brand-400 (ocean) is for icons and accents only, never body text. ink-* pass 4.5:1 on card, surface and mist. */
+/* Yayago design tokens from the brand guide (blue colour wheel), light and dark.
+   brand-400 is for icons and accents only. ink-* pass 4.5:1 on card, surface and mist in both themes. */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #e3f1f8;
-  --color-surface: #f4fbfe;
-  --color-card: #ffffff;
-  --color-mist: #e6f4fa;
-  --color-line: #cfe6f0;
+  /* Every colour is light-dark(light, dark): the theme follows color-scheme on <html>. */
+  --color-canvas: light-dark(#e3f1f8, #07142a);
+  --color-surface: light-dark(#f4fbfe, #0b1a33);
+  --color-card: light-dark(#ffffff, #12264a);
+  --color-mist: light-dark(#e6f4fa, #183057);
+  --color-line: light-dark(#cfe6f0, #22406a);
+  --color-scrim: light-dark(#152b5766, #000000a6);
 
-  --color-brand-50: #eef9fd;
-  --color-brand-100: #ddf5fd;
-  --color-brand-200: #b8e6f5;
-  --color-brand-300: #7fcbe6;
-  --color-brand-400: #0091c1;
-  --color-brand-500: #04607e;
-  --color-brand-600: #0b4f6c;
-  --color-brand-700: #152b57;
+  /* brand-500 is the primary fill; put text-on-brand on it (white in light, navy in dark). */
+  --color-brand-50: light-dark(#eef9fd, #15315a);
+  --color-brand-100: light-dark(#ddf5fd, #123c5c);
+  --color-brand-200: light-dark(#b8e6f5, #1a4d73);
+  --color-brand-300: light-dark(#7fcbe6, #2b6a92);
+  --color-brand-400: light-dark(#0091c1, #6cdafc);
+  --color-brand-500: light-dark(#04607e, #38cefc);
+  --color-brand-600: light-dark(#0b4f6c, #7fe0fd);
+  --color-brand-700: light-dark(#152b57, #d6f3fd);
+  --color-on-brand: light-dark(#ffffff, #0b1a33);
 
-  --color-ink: #152b57;
-  --color-ink-soft: #4a5f7a;
-  --color-ink-faint: #5b6e86;
+  --color-ink: light-dark(#152b57, #eaf7fd);
+  --color-ink-soft: light-dark(#4a5f7a, #a9c3d6);
+  --color-ink-faint: light-dark(#5b6e86, #8fa8bd);
 
-  --color-accent: #0077a3;
+  --color-accent: light-dark(#0077a3, #6cdafc);
   --color-star: #f2a93b;
-  --color-heart: #e5484d;
+  --color-heart: light-dark(#e5484d, #ff6b70);
+  --color-warn-soft: light-dark(#fdf0d8, #3a2c12);
+  --color-warn: light-dark(#8a5a12, #f5c46b);
+}
+
+/* System setting by default; Profile > Appearance pins one via data-theme (see public/theme-init.js). */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html {

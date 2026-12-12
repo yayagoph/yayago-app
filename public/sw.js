@@ -1,9 +1,10 @@
 // Yayago service worker: makes the app shell available offline.
 // Bump VERSION to invalidate old caches after a deploy that changes cached routes.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `yayago-${VERSION}`;
 
 const PRECACHE = [
+  "/theme-init.js",
   "/",
   "/welcome",
   "/onboarding",
