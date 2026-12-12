@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { cx } from "./ui";
 
 const TABS = [
@@ -94,6 +95,7 @@ export function TopNav() {
             );
           })}
         </nav>
+        <ThemeToggle className="size-11" />
       </div>
     </header>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Chip, SectionTitle } from "@/components/ui";
 import { YayaCard } from "@/components/yaya";
 import { repository, useFamilyProfile, useWelcomeSeen } from "@/data/hooks";
@@ -56,13 +57,16 @@ export function HomeScreen() {
     <main className="px-4 pt-4 lg:pt-8">
       <header className="flex items-center justify-between lg:hidden">
         <Logo />
-        <Link
-          href="/bookings"
-          aria-label="Notifications"
-          className="border-line bg-card text-ink relative grid size-12 place-items-center rounded-full border"
-        >
-          <Bell className="size-5" aria-hidden />
-        </Link>
+        <div className="flex gap-2">
+          <ThemeToggle />
+          <Link
+            href="/bookings"
+            aria-label="Notifications"
+            className="border-line bg-card text-ink relative grid size-12 place-items-center rounded-full border"
+          >
+            <Bell className="size-5" aria-hidden />
+          </Link>
+        </div>
       </header>
 
       <div className="mt-4 lg:mt-0">
