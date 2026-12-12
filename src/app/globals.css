@@ -1,41 +1,86 @@
 @import "tailwindcss";
 
-/* Yayago design tokens from the brand guide (blue colour wheel), light and dark.
-   brand-400 is for icons and accents only. ink-* pass 4.5:1 on card, surface and mist in both themes. */
+/* Yayago design tokens: the Yayago design system v3 (Aqua Splash). Every colour is
+   light-dark(light, dark) and follows color-scheme on <html>.
+   brand-500 is Aqua Splash: always on-brand (indigo) text on it, never white.
+   brand-600 is the text/link/icon accent; ink-* pass 4.5:1 on card, surface and mist. */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  /* Every colour is light-dark(light, dark): the theme follows color-scheme on <html>. */
-  --color-canvas: light-dark(#e3f1f8, #07142a);
-  --color-surface: light-dark(#f4fbfe, #0b1a33);
-  --color-card: light-dark(#ffffff, #12264a);
-  --color-mist: light-dark(#e6f4fa, #183057);
-  --color-line: light-dark(#cfe6f0, #22406a);
-  --color-scrim: light-dark(#152b5766, #000000a6);
+  --color-surface: light-dark(#f5fafa, #12142e);
+  --color-card: light-dark(#ffffff, #1b1e40);
+  --color-mist: light-dark(#eef5f6, #232650);
+  --color-line: light-dark(#d5e3e8, #2d3260);
+  --color-control: light-dark(#737896, #8a90be);
+  --color-scrim: light-dark(#1e235066, #000000a6);
 
-  /* brand-500 is the primary fill; put text-on-brand on it (white in light, navy in dark). */
-  --color-brand-50: light-dark(#eef9fd, #15315a);
-  --color-brand-100: light-dark(#ddf5fd, #123c5c);
-  --color-brand-200: light-dark(#b8e6f5, #1a4d73);
-  --color-brand-300: light-dark(#7fcbe6, #2b6a92);
-  --color-brand-400: light-dark(#0091c1, #6cdafc);
-  --color-brand-500: light-dark(#04607e, #38cefc);
-  --color-brand-600: light-dark(#0b4f6c, #7fe0fd);
-  --color-brand-700: light-dark(#152b57, #d6f3fd);
-  --color-on-brand: light-dark(#ffffff, #0b1a33);
+  --color-brand-50: light-dark(#eef8f8, #1f2348);
+  --color-brand-100: light-dark(#ddf2f3, #1f3d55);
+  --color-brand-200: light-dark(#bce5e7, #2a5570);
+  --color-brand-300: light-dark(#a5dadc, #3d6680);
+  --color-brand-400: light-dark(#1b6b70, #85ced1);
+  --color-brand-500: #85ced1;
+  --color-brand-hover: light-dark(#bce5e7, #a5dcdf);
+  --color-brand-600: light-dark(#1b6b70, #85ced1);
+  --color-brand-700: light-dark(#1e2350, #eef0fa);
+  --color-on-brand: #1e2350;
 
-  --color-ink: light-dark(#152b57, #eaf7fd);
-  --color-ink-soft: light-dark(#4a5f7a, #a9c3d6);
-  --color-ink-faint: light-dark(#5b6e86, #8fa8bd);
+  --color-mango: #ffb547;
+  --color-lilac: #c9b8f0;
+  --color-indigo: #1e2350;
 
-  --color-accent: light-dark(#0077a3, #6cdafc);
-  --color-star: #f2a93b;
+  --color-ink: light-dark(#1e2350, #eef0fa);
+  --color-ink-soft: light-dark(#555b80, #b3b7d6);
+  --color-ink-faint: light-dark(#646a8c, #9da2c6);
+
+  --color-accent: light-dark(#1b6b70, #85ced1);
+  --color-star: #ffb547;
   --color-heart: light-dark(#e5484d, #ff6b70);
-  --color-warn-soft: light-dark(#fdf0d8, #3a2c12);
+  --color-warn-soft: light-dark(#fff1d9, #3a2c12);
   --color-warn: light-dark(#8a5a12, #f5c46b);
+
+  --shadow-sheet: 0 -8px 32px light-dark(rgb(30 35 80 / 0.12), rgb(0 0 0 / 0.5));
+  --shadow-card:
+    0 1px 2px light-dark(rgb(30 35 80 / 0.06), rgb(0 0 0 / 0.45)),
+    0 4px 16px light-dark(rgb(30 35 80 / 0.08), transparent);
 }
 
-/* System setting by default; Profile > Appearance pins one via data-theme (see public/theme-init.js). */
+/* dark: utilities follow the same rule as the colours: a pinned theme wins, else the system. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme="light"]),
+      :root:not([data-theme="light"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
+/* Screen widths from the design system: phone column, focused task column, wide app (>=1024px). */
+@utility frame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 28rem;
+  @media (width >= 40rem) {
+    max-width: 36rem;
+  }
+}
+@utility frame-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 28rem;
+  @media (width >= 40rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 75rem;
+  }
+}
+
 :root {
   color-scheme: light dark;
 }
@@ -47,7 +92,7 @@
 }
 
 html {
-  background: var(--color-canvas);
+  background: var(--color-surface);
 }
 
 body {

@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#04607e" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1a33" },
+    { media: "(prefers-color-scheme: light)", color: "#f5fafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#12142e" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -44,9 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script src="/theme-init.js" />
       </head>
       <body className="font-sans">
-        <div className="bg-surface shadow-brand-700/5 relative mx-auto min-h-dvh max-w-md shadow-xl">
-          {children}
-        </div>
+        <div className="bg-surface text-ink min-h-dvh">{children}</div>
         <ServiceWorkerRegistration />
       </body>
     </html>

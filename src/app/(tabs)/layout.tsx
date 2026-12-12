@@ -1,9 +1,10 @@
-import { TabBar } from "@/components/TabBar";
+import { TabBar, TopNav } from "@/components/TabBar";
 
 export default function TabsLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <div className="pb-24">{children}</div>
+      <TopNav />
+      <div className="frame-wide pb-28 lg:px-3 lg:pb-12">{children}</div>
       <TabBar />
     </>
   );

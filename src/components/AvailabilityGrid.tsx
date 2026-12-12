@@ -16,9 +16,7 @@ export function AvailabilityGrid({
           const available = days.includes(d);
           return (
             <li key={d} className="flex flex-col items-center gap-1.5">
-              <span className="text-ink-soft text-[11px] font-semibold">
-                {d}
-              </span>
+              <span className="text-ink-soft text-xs font-semibold">{d}</span>
               <span
                 className={cx(
                   "grid size-8 place-items-center rounded-xl",

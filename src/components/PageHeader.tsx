@@ -9,13 +9,13 @@ export function BackButton({ fallbackHref = "/" }: { fallbackHref?: string }) {
   return (
     <button
       type="button"
-      aria-label="Go back"
       onClick={() =>
         window.history.length > 1 ? router.back() : router.push(fallbackHref)
       }
-      className="bg-card text-ink hover:bg-brand-50 grid size-10 place-items-center rounded-full shadow-sm"
+      className="text-brand-600 hover:bg-brand-50 flex min-h-12 items-center gap-0.5 rounded-2xl pr-3 pl-1 text-sm font-semibold"
     >
-      <ChevronLeft className="size-5" />
+      <ChevronLeft className="size-5" aria-hidden />
+      Back
     </button>
   );
 }
@@ -30,14 +30,12 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <header className="bg-surface/90 sticky top-0 z-20 flex items-center justify-between gap-3 px-5 pt-5 pb-3 backdrop-blur">
-      <BackButton fallbackHref={fallbackHref} />
-      {title && (
-        <h1 className="text-ink flex-1 text-center text-base font-bold">
-          {title}
-        </h1>
-      )}
-      <div className="flex min-w-10 justify-end">{action}</div>
+    <header className="bg-surface/90 sticky top-0 z-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 pt-4 pb-2 backdrop-blur">
+      <div>
+        <BackButton fallbackHref={fallbackHref} />
+      </div>
+      <h1 className="text-ink text-center text-base font-bold">{title}</h1>
+      <div className="flex justify-end gap-1 pr-2">{action}</div>
     </header>
   );
 }

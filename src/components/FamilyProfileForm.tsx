@@ -196,7 +196,7 @@ export function FamilyProfileForm({
               className={cx(
                 "flex cursor-pointer items-center gap-3 rounded-2xl border p-3",
                 profile.preferredBookingType === t
-                  ? "border-brand-500 bg-brand-50"
+                  ? "border-brand-500 bg-brand-100"
                   : "border-line",
               )}
             >

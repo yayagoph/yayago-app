@@ -38,7 +38,7 @@ export function ThreadList() {
           <li key={id}>
             <Link
               href={`/messages/${id}`}
-              className="bg-card flex items-center gap-3 rounded-3xl p-3 shadow-sm"
+              className="bg-card border-line flex items-center gap-3 rounded-3xl border p-3"
             >
               <YayaAvatar
                 yaya={yaya}

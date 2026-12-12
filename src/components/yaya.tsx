@@ -15,7 +15,7 @@ import {
   type TrustBadge,
   type Yaya,
 } from "@/domain/types";
-import { cx, Tag } from "./ui";
+import { cx } from "./ui";
 
 export function Rating({
   yaya,
@@ -32,8 +32,8 @@ export function Rating({
       )}
     >
       <Star className="fill-star text-star size-3.5" aria-hidden />
-      <span className="text-ink font-semibold">{yaya.rating.toFixed(1)}</span>
-      <span>({yaya.reviewCount})</span>
+      <span className="text-ink font-bold">{yaya.rating.toFixed(1)}</span>
+      <span>· {yaya.reviewCount} reviews</span>
     </span>
   );
 }
@@ -61,7 +61,7 @@ export function RateText({
   return (
     <span className={cx("text-ink font-bold", className)}>
       {formatPeso(rate.amount)}
-      <span className="text-ink-faint text-xs font-medium">
+      <span className="text-ink-soft text-sm font-medium">
         {RATE_TYPE_LABEL[rate.type]}
       </span>
     </span>
@@ -88,7 +88,7 @@ export function FavoriteButton({
         repository.toggleFavorite(yayaId);
       }}
       className={cx(
-        "bg-card/90 grid size-9 place-items-center rounded-full shadow-sm transition-colors",
+        "bg-card border-line grid size-11 place-items-center rounded-full border transition-colors",
         active ? "text-heart" : "text-ink-faint hover:text-heart",
         className,
       )}
@@ -111,12 +111,12 @@ export function TrustBadgeList({ badges }: { badges: TrustBadge[] }) {
       {badges.map((b) => (
         <li
           key={b}
-          className="bg-brand-100 text-brand-700 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
+          className="bg-brand-100 text-ink inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold"
         >
           {b === "valid-id" || b === "nbi-clearance" ? (
-            <BadgeCheck className="size-4" aria-hidden />
+            <BadgeCheck className="text-brand-600 size-3.5" aria-hidden />
           ) : (
-            <ShieldCheck className="size-4" aria-hidden />
+            <ShieldCheck className="text-brand-600 size-3.5" aria-hidden />
           )}
           {TRUST_BADGE_LABEL[b]}
         </li>
@@ -146,76 +146,58 @@ export function YayaAvatar({
   );
 }
 
-/** Horizontal list row, as in the "Find Babysitters" mockup. */
+/**
+ * Yaya card from the design system: avatar, name, area and rating, badges, then
+ * price and a View action. The name link stretches over the card, so the
+ * favorite button stays a separate control (no button inside a link).
+ */
 export function YayaCard({ yaya, prefer }: { yaya: Yaya; prefer?: RateType }) {
   return (
-    <Link
-      href={`/yayas/${yaya.id}`}
-      className="bg-card relative flex gap-3 rounded-3xl p-3 shadow-sm transition-shadow hover:shadow-md"
-    >
-      <YayaAvatar
-        yaya={yaya}
-        size={104}
-        className="size-26 shrink-0 rounded-2xl"
-      />
-      <div className="min-w-0 flex-1 py-0.5">
-        <div className="flex items-center gap-1 pr-9">
-          <h3 className="text-ink truncate text-sm font-bold">{yaya.name}</h3>
-          {isVerified(yaya) && (
-            <BadgeCheck
-              className="text-accent size-4 shrink-0"
-              aria-label="Verified"
-            />
-          )}
-        </div>
-        <div className="text-ink-soft mt-0.5 flex items-center gap-1.5 text-xs">
-          <Rating yaya={yaya} />
-          <span aria-hidden>·</span>
-          <span>{yaya.yearsExperience} yrs exp</span>
-        </div>
-        <div className="mt-1 flex items-center gap-2 text-sm">
-          <RateText yaya={yaya} prefer={prefer} />
-          <span className="text-accent inline-flex items-center gap-0.5 text-xs">
-            <MapPin className="size-3.5" aria-hidden />
-            {yaya.area}
-          </span>
-        </div>
-        <div className="mt-2 flex flex-wrap gap-1">
-          {yaya.skills.slice(0, 3).map((s) => (
-            <Tag key={s}>{s}</Tag>
-          ))}
+    <article className="bg-card border-line hover:shadow-card relative flex flex-col gap-3 rounded-3xl border p-4 transition-shadow">
+      <div className="flex items-center gap-3 pr-10">
+        <YayaAvatar
+          yaya={yaya}
+          size={56}
+          className="bg-brand-100 size-14 shrink-0 rounded-full"
+        />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-ink flex items-center gap-1 text-lg leading-6 font-bold">
+            <Link
+              href={`/yayas/${yaya.id}`}
+              className="focus-visible:after:outline-brand-600 truncate after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2"
+            >
+              {yaya.name}
+            </Link>
+            {isVerified(yaya) && (
+              <BadgeCheck
+                className="text-accent size-4 shrink-0"
+                aria-label="Verified"
+              />
+            )}
+          </h3>
+          <p className="text-ink-soft flex items-center gap-1 text-sm">
+            <MapPin className="size-3.5 shrink-0" aria-hidden />
+            {yaya.area} · {yaya.yearsExperience} yrs
+          </p>
         </div>
       </div>
-      <FavoriteButton yayaId={yaya.id} className="absolute top-3 right-3" />
-    </Link>
-  );
-}
-
-/** Vertical tile for the home "Top Rated" carousel. */
-export function YayaTile({ yaya }: { yaya: Yaya }) {
-  return (
-    <Link
-      href={`/yayas/${yaya.id}`}
-      className="bg-card relative w-36 shrink-0 snap-start rounded-3xl p-2 shadow-sm"
-    >
-      <YayaAvatar
-        yaya={yaya}
-        size={128}
-        className="aspect-square w-full rounded-2xl"
-      />
-      <FavoriteButton
-        yayaId={yaya.id}
-        className="absolute top-3.5 right-3.5 size-8"
-      />
-      <div className="px-1 pt-2 pb-1">
-        <h3 className="text-ink truncate text-sm font-bold">{yaya.name}</h3>
-        <Rating yaya={yaya} />
-        <RateText yaya={yaya} className="mt-0.5 block text-sm" />
-        <span className="text-accent mt-0.5 inline-flex items-center gap-0.5 text-xs">
-          <MapPin className="size-3.5" aria-hidden />
-          {yaya.area}
+      <Rating yaya={yaya} />
+      {yaya.badges.length > 0 && (
+        <TrustBadgeList badges={yaya.badges.slice(0, 2)} />
+      )}
+      <div className="border-line flex items-center justify-between border-t pt-3">
+        <RateText yaya={yaya} prefer={prefer} className="text-xl" />
+        <span
+          aria-hidden
+          className="bg-brand-500 text-on-brand rounded-2xl px-4 py-2 text-sm font-semibold"
+        >
+          View
         </span>
       </div>
-    </Link>
+      <FavoriteButton
+        yayaId={yaya.id}
+        className="absolute top-3 right-3 z-10"
+      />
+    </article>
   );
 }

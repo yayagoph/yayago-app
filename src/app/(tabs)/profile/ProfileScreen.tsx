@@ -145,7 +145,7 @@ export function ProfileScreen() {
         >
           <RotateCcw className="size-3.5" aria-hidden /> Reset demo data
         </button>
-        <p className="text-ink-faint mt-2 text-[11px]">
+        <p className="text-ink-faint mt-2 text-xs">
           Yayago preview · data is stored only on this device
         </p>
       </div>

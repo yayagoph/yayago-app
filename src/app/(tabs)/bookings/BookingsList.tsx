@@ -73,7 +73,7 @@ export function BookingsList() {
                       <p className="truncate font-bold">{yaya.name}</p>
                       <span
                         className={cx(
-                          "rounded-full px-2.5 py-1 text-[11px] font-bold",
+                          "rounded-full px-2.5 py-1 text-xs font-bold",
                           STATUS_STYLE[b.status],
                         )}
                       >
@@ -117,7 +117,7 @@ export function BookingsList() {
                         onClick={() =>
                           repository.setBookingStatus(b.id, "accepted")
                         }
-                        className="text-ink-faint hover:text-ink-soft ml-auto rounded-full px-3 py-2 text-[11px] font-medium underline decoration-dotted"
+                        className="text-ink-faint hover:text-ink-soft ml-auto rounded-full px-3 py-2 text-xs font-medium underline decoration-dotted"
                         title="Preview only: pretend the yaya accepted"
                       >
                         Demo: yaya accepts

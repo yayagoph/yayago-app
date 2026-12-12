@@ -49,16 +49,16 @@ export function FindYayas() {
   const activeCount = countActiveFilters(filters);
 
   return (
-    <div className="px-5">
+    <div className="px-4">
       <form
         role="search"
         onSubmit={(e) => {
           e.preventDefault();
           update({ ...filters, query });
         }}
-        className="bg-card flex items-center gap-2 rounded-2xl px-4 py-3 shadow-sm"
+        className="border-line bg-card focus-within:outline-brand-600 flex min-h-14 items-center gap-2 rounded-full border px-4 focus-within:outline-2 focus-within:outline-offset-2 lg:max-w-2xl"
       >
-        <Search className="text-ink-faint size-4.5" aria-hidden />
+        <Search className="text-ink-soft size-5" aria-hidden />
         <label className="flex-1">
           <span className="sr-only">Search yayas</span>
           <input
@@ -67,13 +67,13 @@ export function FindYayas() {
             onBlur={() =>
               query !== (filters.query ?? "") && update({ ...filters, query })
             }
-            placeholder="Name, skill or area"
-            className="placeholder:text-ink-faint w-full bg-transparent text-sm focus:outline-none"
+            placeholder="Barangay, name or skill"
+            className="text-ink placeholder:text-ink-soft w-full bg-transparent text-base focus:outline-none"
           />
         </label>
       </form>
 
-      <div className="bg-card mt-3 flex items-center gap-2 rounded-2xl px-4 py-2.5 shadow-sm">
+      <div className="border-control bg-card mt-3 flex min-h-12 items-center gap-2 rounded-2xl border px-4 lg:max-w-sm">
         <MapPin className="text-accent size-4.5" aria-hidden />
         <label className="flex-1">
           <span className="sr-only">Area</span>
@@ -85,7 +85,7 @@ export function FindYayas() {
                 area: (e.target.value || undefined) as CebuArea | undefined,
               })
             }
-            className="w-full bg-transparent text-sm font-medium focus:outline-none"
+            className="text-ink w-full bg-transparent text-base font-medium focus:outline-none"
           >
             <option value="">All of Cebu</option>
             {CEBU_AREAS.map((a) => (
@@ -97,7 +97,7 @@ export function FindYayas() {
         </label>
       </div>
 
-      <div className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 py-1">
+      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1">
         <Chip active={activeCount > 0} onClick={() => setSheetOpen(true)}>
           <SlidersHorizontal className="size-3.5" aria-hidden />
           Filters{activeCount > 0 && ` (${activeCount})`}
@@ -142,7 +142,7 @@ export function FindYayas() {
             onChange={(e) =>
               update({ ...filters, sort: e.target.value as YayaSort })
             }
-            className="w-auto rounded-full py-1.5 pr-3 pl-3 text-xs"
+            className="min-h-10 w-auto rounded-full py-1.5 pr-3 pl-3 text-sm"
           >
             {Object.entries(SORT_LABEL).map(([value, label]) => (
               <option
@@ -161,7 +161,7 @@ export function FindYayas() {
       </div>
 
       {results.length > 0 ? (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {results.map((y) => (
             <li key={y.id}>
               <YayaCard yaya={y} prefer={filters.rateType} />
@@ -169,7 +169,7 @@ export function FindYayas() {
           ))}
         </ul>
       ) : (
-        <div className="bg-card rounded-3xl p-8 text-center shadow-sm">
+        <div className="bg-card border-line rounded-3xl border p-8 text-center">
           <p className="font-semibold">No yayas match yet</p>
           <p className="text-ink-soft mt-1 text-sm">
             {filters.favoritesOnly && favoriteIds.length === 0
