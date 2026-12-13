@@ -5,17 +5,18 @@ export function cx(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-type ButtonVariant = "primary" | "soft" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "soft" | "ghost";
 
 const buttonStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-sage-500 text-white hover:bg-sage-600 active:bg-sage-700 disabled:bg-sage-300",
-  soft: "bg-sage-100 text-sage-700 hover:bg-sage-200",
-  ghost: "text-sage-600 hover:bg-sage-50",
+    "bg-brand-500 text-on-brand hover:bg-brand-hover disabled:opacity-50",
+  secondary: "border border-control bg-card text-ink hover:bg-brand-50",
+  soft: "bg-brand-100 text-brand-700 hover:bg-brand-200",
+  ghost: "text-brand-600 hover:bg-brand-50",
 };
 
 const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-500 disabled:cursor-not-allowed";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed";
 
 export function Button({
   variant = "primary",
@@ -46,7 +47,7 @@ export function ButtonLink({
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cx("bg-card rounded-3xl p-4 shadow-sm", className)}
+      className={cx("bg-card border-line rounded-3xl border p-4", className)}
       {...props}
     />
   );
@@ -62,10 +63,10 @@ export function Chip({
       type="button"
       aria-pressed={active}
       className={cx(
-        "inline-flex shrink-0 items-center gap-1 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+        "focus-visible:outline-brand-600 inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
         active
-          ? "border-sage-500 bg-sage-500 text-white"
-          : "border-line bg-card text-ink-soft hover:border-sage-300",
+          ? "border-brand-500 bg-brand-500 text-on-brand"
+          : "border-line bg-card text-ink hover:border-brand-300",
         className,
       )}
       {...props}
@@ -83,7 +84,7 @@ export function Tag({
   return (
     <span
       className={cx(
-        "bg-mist text-ink-soft inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium",
+        "bg-mist text-ink-soft inline-flex items-center rounded-lg px-2 py-1 text-xs font-semibold",
         className,
       )}
     >
@@ -107,7 +108,7 @@ export function Field({
   return (
     <div>
       <label className="block">
-        <span className="text-ink mb-1.5 block text-sm font-semibold">
+        <span className="text-ink mb-1 block text-sm font-semibold">
           {label}
         </span>
         {children}
@@ -123,7 +124,7 @@ export function Field({
 }
 
 export const inputClass =
-  "w-full rounded-2xl border border-line bg-card px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-sage-500 focus:outline-none focus:ring-2 focus:ring-sage-200";
+  "w-full min-h-12 rounded-2xl border border-control bg-card px-4 py-3 text-base text-ink placeholder:text-ink-faint focus:outline-2 focus:outline-offset-2 focus:outline-brand-600 aria-[invalid=true]:border-2 aria-[invalid=true]:border-heart";
 
 export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={cx(inputClass, props.className)} />;
@@ -157,7 +158,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-ink text-base font-bold">{children}</h2>
+      <h2 className="text-ink text-xl font-bold">{children}</h2>
       {action}
     </div>
   );

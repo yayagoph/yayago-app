@@ -30,12 +30,12 @@ export function Sheet({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 mx-auto flex max-w-md flex-col justify-end">
+    <div className="fixed inset-0 z-50 mx-auto flex max-w-md flex-col justify-end sm:max-w-xl">
       <button
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="bg-ink/40 absolute inset-0"
+        className="bg-scrim absolute inset-0"
       />
       <div
         role="dialog"

@@ -17,6 +17,7 @@ import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Button, cx } from "@/components/ui";
 import { repository } from "@/data/hooks";
+import { WebLanding } from "./WebLanding";
 
 interface Slide {
   title: string;
@@ -90,75 +91,78 @@ export function WelcomeSlides() {
   };
 
   return (
-    <main className="flex min-h-dvh flex-col px-6 pt-8 pb-10">
-      <div className="flex items-center justify-between">
-        <Logo />
-        {!isLast && (
-          <button
-            type="button"
-            onClick={() => finish("/")}
-            className="text-ink-soft hover:text-ink text-sm font-semibold"
-          >
-            Skip
-          </button>
-        )}
-      </div>
-
-      <section
-        key={index}
-        aria-live="polite"
-        className="mt-12 flex-1 animate-[fade_.3s_ease-out]"
-      >
-        <h1 className="text-ink text-3xl font-extrabold">{slide.title}</h1>
-        <p className="text-ink-soft mt-2 text-lg">{slide.subtitle}</p>
-        <ul className="mt-8 space-y-4">
-          {slide.items.map(({ icon: Icon, title, body }) => (
-            <li
-              key={title}
-              className="bg-mist flex items-center gap-4 rounded-3xl p-5"
+    <>
+      <WebLanding onFinish={finish} />
+      <main className="flex min-h-dvh flex-col px-6 pt-8 pb-10 lg:hidden">
+        <div className="flex items-center justify-between">
+          <Logo />
+          {!isLast && (
+            <button
+              type="button"
+              onClick={() => finish("/")}
+              className="text-ink-soft hover:text-ink text-sm font-semibold"
             >
-              <span className="bg-card text-sage-600 grid size-11 shrink-0 place-items-center rounded-2xl">
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <span>
-                <span className="text-ink block font-semibold">{title}</span>
-                <span className="text-ink-soft block text-sm">{body}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="mb-6 flex justify-center gap-2" aria-hidden>
-        {SLIDES.map((_, i) => (
-          <span
-            key={i}
-            className={cx(
-              "h-2 rounded-full transition-all",
-              i === index ? "bg-sage-500 w-6" : "bg-sage-200 w-2",
-            )}
-          />
-        ))}
-      </div>
-
-      {isLast ? (
-        <div className="space-y-3">
-          <Button className="w-full" onClick={() => finish("/onboarding")}>
-            Set up family profile
-          </Button>
-          <Button
-            variant="ghost"
-            className="w-full"
-            onClick={() => finish("/")}
-          >
-            Skip, browse yayas first
-          </Button>
+              Skip
+            </button>
+          )}
         </div>
-      ) : (
-        <Button className="w-full" onClick={() => setIndex(index + 1)}>
-          Continue
-        </Button>
-      )}
-    </main>
+
+        <section
+          key={index}
+          aria-live="polite"
+          className="mt-12 flex-1 animate-[fade_.3s_ease-out]"
+        >
+          <h1 className="text-ink text-3xl font-extrabold">{slide.title}</h1>
+          <p className="text-ink-soft mt-2 text-lg">{slide.subtitle}</p>
+          <ul className="mt-8 space-y-4">
+            {slide.items.map(({ icon: Icon, title, body }) => (
+              <li
+                key={title}
+                className="bg-mist flex items-center gap-4 rounded-3xl p-5"
+              >
+                <span className="bg-card text-brand-600 grid size-11 shrink-0 place-items-center rounded-2xl">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="text-ink block font-semibold">{title}</span>
+                  <span className="text-ink-soft block text-sm">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mb-6 flex justify-center gap-2" aria-hidden>
+          {SLIDES.map((_, i) => (
+            <span
+              key={i}
+              className={cx(
+                "h-2 rounded-full transition-all",
+                i === index ? "bg-brand-500 w-6" : "bg-line w-2",
+              )}
+            />
+          ))}
+        </div>
+
+        {isLast ? (
+          <div className="space-y-3">
+            <Button className="w-full" onClick={() => finish("/onboarding")}>
+              Set up family profile
+            </Button>
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={() => finish("/")}
+            >
+              Skip, browse yayas first
+            </Button>
+          </div>
+        ) : (
+          <Button className="w-full" onClick={() => setIndex(index + 1)}>
+            Continue
+          </Button>
+        )}
+      </main>
+    </>
   );
 }

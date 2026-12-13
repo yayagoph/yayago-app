@@ -39,7 +39,7 @@ export function BookingForm({ yaya }: { yaya: Yaya }) {
   return (
     <main className="pb-10">
       <PageHeader
-        title="Request a booking"
+        title={`Book ${firstName}`}
         fallbackHref={`/yayas/${yaya.id}`}
       />
       <div className="space-y-4 px-5">
@@ -54,7 +54,7 @@ export function BookingForm({ yaya }: { yaya: Yaya }) {
         {profile === undefined ? null : profile === null ? (
           <Card className="text-center">
             <ClipboardList
-              className="text-sage-500 mx-auto size-8"
+              className="text-brand-500 mx-auto size-8"
               aria-hidden
             />
             <h2 className="mt-2 font-bold">
@@ -127,23 +127,25 @@ function Form({
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4">
-      <Card className="space-y-2">
-        <h2 className="mb-1 text-sm font-bold">Type of care</h2>
+    <form onSubmit={submit} noValidate className="space-y-6 pb-32">
+      <section className="space-y-2">
+        <h2 className="mb-3 text-xl font-bold">Type of care</h2>
         {yaya.bookingTypes.map((t) => {
           const p = priceForBookingType(yaya, t);
           return (
             <label
               key={t}
               className={cx(
-                "flex cursor-pointer items-center gap-3 rounded-2xl border p-3",
-                draft.type === t ? "border-sage-500 bg-sage-50" : "border-line",
+                "bg-card has-focus-visible:outline-brand-600 flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border p-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2",
+                draft.type === t
+                  ? "border-brand-500 bg-brand-100"
+                  : "border-line",
               )}
             >
               <input
                 type="radio"
                 name="type"
-                className="accent-sage-500"
+                className="accent-brand-600 size-4"
                 checked={draft.type === t}
                 onChange={() => set({ type: t })}
               />
@@ -151,14 +153,14 @@ function Form({
                 <span className="block text-sm font-semibold">
                   {BOOKING_TYPE_LABEL[t]}
                 </span>
-                <span className="text-ink-faint block text-xs">
+                <span className="text-ink-soft block text-xs">
                   {BOOKING_TYPE_HINT[t]}
                 </span>
               </span>
               {p && (
                 <span className="text-sm font-bold">
                   {formatPeso(p.amount)}
-                  <span className="text-ink-faint text-xs font-medium">
+                  <span className="text-ink-soft text-xs font-medium">
                     {RATE_TYPE_LABEL[p.rateType]}
                   </span>
                 </span>
@@ -169,13 +171,18 @@ function Form({
         {errors.type && (
           <p className="text-heart text-xs font-medium">{errors.type}</p>
         )}
-      </Card>
+      </section>
 
-      <Card className="space-y-4">
-        <Field
-          label={draft.type === "one-time" ? "Date" : "Start date"}
-          error={errors.startDate}
-        >
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold">
+          {draft.type === "one-time" ? "Pick a day" : "Pick a start day"}
+        </h2>
+        <DayPicker
+          today={today}
+          value={draft.startDate}
+          onChange={(startDate) => set({ startDate })}
+        />
+        <Field label="Or choose another date" error={errors.startDate}>
           <Input
             type="date"
             min={today || undefined}
@@ -212,29 +219,88 @@ function Form({
             placeholder="e.g. 2 kids, nap at 1pm, please bring a valid ID on the first day"
           />
         </Field>
-      </Card>
+      </section>
 
-      <Card className="flex items-center justify-between">
-        <div>
-          <p className="text-ink-faint text-xs">
-            {estimate !== undefined ? "Estimated total" : "Rate"}
-          </p>
-          <p className="text-lg font-extrabold">
-            {estimate !== undefined
-              ? formatPeso(estimate)
-              : price
-                ? `${formatPeso(price.amount)}${RATE_TYPE_LABEL[price.rateType]}`
-                : "Ask the yaya"}
-          </p>
+      <Card className="text-sm leading-5">
+        <div className="text-ink-soft flex justify-between py-1">
+          <span>Rate</span>
+          <span>
+            {price
+              ? `${formatPeso(price.amount)}${RATE_TYPE_LABEL[price.rateType]}`
+              : "Ask the yaya"}
+          </span>
         </div>
-        <p className="text-ink-faint max-w-[55%] text-right text-xs">
+        <div className="border-line mt-2 flex justify-between border-t pt-3 text-base font-bold">
+          <span>{estimate !== undefined ? "Estimated total" : "Total"}</span>
+          <span>
+            {estimate !== undefined ? formatPeso(estimate) : "Set with yaya"}
+          </span>
+        </div>
+        <p className="text-ink-soft mt-2 text-xs">
           No payment yet. You&apos;ll pay once the yaya accepts.
         </p>
       </Card>
 
-      <Button type="submit" className="w-full">
-        Send booking request
-      </Button>
+      <div className="frame bg-card shadow-sheet fixed inset-x-0 bottom-0 z-30 px-4 pt-4 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:rounded-t-3xl">
+        <Button type="submit" className="w-full">
+          Send booking request
+        </Button>
+      </div>
     </form>
+  );
+}
+
+/** The next 8 days as tap targets; the date input below covers anything further out. */
+function DayPicker({
+  today,
+  value,
+  onChange,
+}: {
+  today: string;
+  value: string;
+  onChange: (iso: string) => void;
+}) {
+  if (!today) return null;
+  const start = new Date(`${today}T00:00:00`);
+  const days = Array.from({ length: 8 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    return d;
+  });
+  return (
+    <div
+      role="group"
+      aria-label="Next 8 days"
+      className="grid grid-cols-4 gap-2"
+    >
+      {days.map((d) => {
+        const iso = localISODate(d);
+        const active = value === iso;
+        return (
+          <button
+            key={iso}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(iso)}
+            className={cx(
+              "focus-visible:outline-brand-600 flex min-h-16 flex-col items-center justify-center rounded-2xl border text-xs focus-visible:outline-2 focus-visible:outline-offset-2",
+              active
+                ? "border-brand-500 bg-brand-500 text-on-brand"
+                : "border-line bg-card text-ink-soft",
+            )}
+          >
+            {d.toLocaleDateString("en-PH", { weekday: "short" })}
+            <b
+              className={cx(
+                "text-xl leading-[26px]",
+                active ? "text-on-brand" : "text-ink",
+              )}
+            >
+              {d.getDate()}
+            </b>
+          </button>
+        );
+      })}
+    </div>
   );
 }

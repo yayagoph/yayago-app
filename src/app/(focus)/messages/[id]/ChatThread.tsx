@@ -44,10 +44,10 @@ export function ChatThread({ yaya }: { yaya: Yaya }) {
           </Card>
         ) : (
           <>
-            <p className="text-ink-faint pt-2 text-center text-[11px]">
+            <p className="text-ink-faint pt-2 text-center text-xs">
               Preview conversation
             </p>
-            <div className="bg-sage-500 ml-auto max-w-[80%] rounded-3xl rounded-br-md px-4 py-3 text-sm text-white">
+            <div className="bg-brand-500 text-on-brand ml-auto max-w-[80%] rounded-3xl rounded-br-md px-4 py-3 text-sm">
               <p className="font-semibold">Booking request sent</p>
               <p className="opacity-90">
                 {BOOKING_TYPE_LABEL[latest.type]} · {formatBookingWhen(latest)}
@@ -56,7 +56,7 @@ export function ChatThread({ yaya }: { yaya: Yaya }) {
                 <p className="mt-1 opacity-90">“{latest.notes}”</p>
               )}
             </div>
-            <div className="bg-card max-w-[80%] rounded-3xl rounded-bl-md px-4 py-3 text-sm shadow-sm">
+            <div className="bg-card border-line max-w-[80%] rounded-3xl rounded-bl-md border px-4 py-3 text-sm">
               {yayaGreeting(yaya)}
             </div>
           </>
@@ -66,7 +66,7 @@ export function ChatThread({ yaya }: { yaya: Yaya }) {
       {latest && (
         <form
           onSubmit={(e) => e.preventDefault()}
-          className="border-line bg-card fixed inset-x-0 bottom-0 mx-auto flex max-w-md items-center gap-2 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          className="border-line bg-card frame fixed inset-x-0 bottom-0 flex items-center gap-2 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         >
           <label className="flex-1">
             <span className="sr-only">Message</span>
@@ -80,7 +80,7 @@ export function ChatThread({ yaya }: { yaya: Yaya }) {
             type="submit"
             disabled
             aria-label="Send"
-            className="bg-sage-300 grid size-10 place-items-center rounded-full text-white"
+            className="bg-brand-500 text-on-brand grid size-11 shrink-0 place-items-center rounded-full opacity-50"
           >
             <Send className="size-4" />
           </button>

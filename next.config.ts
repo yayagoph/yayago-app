@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Dev only: let phones and other devices on the home Wi-Fi load the dev
+  // scripts (http://192.168.x.x:3000). Without this the page renders but no
+  // button works, because React never hydrates.
+  allowedDevOrigins: ["192.168.*.*", "192.168.254.123"],
   turbopack: {
     rules: {
       "*.css": {

@@ -1,35 +1,98 @@
 @import "tailwindcss";
 
-/* Yayago design tokens: sage greens from the mockups, darkened where text sits on them (WCAG AA). */
+/* Yayago design tokens: the Yayago design system v3 (Aqua Splash). Every colour is
+   light-dark(light, dark) and follows color-scheme on <html>.
+   brand-500 is Aqua Splash: always on-brand (indigo) text on it, never white.
+   brand-600 is the text/link/icon accent; ink-* pass 4.5:1 on card, surface and mist. */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #dfe7e2;
-  --color-surface: #f6f8f6;
-  --color-card: #ffffff;
-  --color-mist: #e8eeea;
-  --color-line: #d5dfd9;
+  --color-surface: light-dark(#f5fafa, #12142e);
+  --color-card: light-dark(#ffffff, #1b1e40);
+  --color-mist: light-dark(#eef5f6, #232650);
+  --color-line: light-dark(#d5e3e8, #2d3260);
+  --color-control: light-dark(#737896, #8a90be);
+  --color-scrim: light-dark(#1e235066, #000000a6);
 
-  --color-sage-50: #f0f5f2;
-  --color-sage-100: #e1ebe5;
-  --color-sage-200: #c4d6cb;
-  --color-sage-300: #a3bdaf;
-  --color-sage-400: #7e9a8a;
-  --color-sage-500: #5b7a69;
-  --color-sage-600: #4a6657;
-  --color-sage-700: #3a5145;
+  --color-brand-50: light-dark(#eef8f8, #1f2348);
+  --color-brand-100: light-dark(#ddf2f3, #1f3d55);
+  --color-brand-200: light-dark(#bce5e7, #2a5570);
+  --color-brand-300: light-dark(#a5dadc, #3d6680);
+  --color-brand-400: light-dark(#1b6b70, #85ced1);
+  --color-brand-500: #85ced1;
+  --color-brand-hover: light-dark(#bce5e7, #a5dcdf);
+  --color-brand-600: light-dark(#1b6b70, #85ced1);
+  --color-brand-700: light-dark(#1e2350, #eef0fa);
+  --color-on-brand: #1e2350;
 
-  --color-ink: #2c3a36;
-  --color-ink-soft: #55635e;
-  --color-ink-faint: #6f7d78;
+  --color-mango: #ffb547;
+  --color-lilac: #c9b8f0;
+  --color-indigo: #1e2350;
 
-  --color-teal: #2f7f72;
-  --color-star: #f2a93b;
-  --color-heart: #e5484d;
+  --color-ink: light-dark(#1e2350, #eef0fa);
+  --color-ink-soft: light-dark(#555b80, #b3b7d6);
+  --color-ink-faint: light-dark(#646a8c, #9da2c6);
+
+  --color-accent: light-dark(#1b6b70, #85ced1);
+  --color-star: #ffb547;
+  --color-heart: light-dark(#e5484d, #ff6b70);
+  --color-warn-soft: light-dark(#fff1d9, #3a2c12);
+  --color-warn: light-dark(#8a5a12, #f5c46b);
+
+  --shadow-sheet: 0 -8px 32px light-dark(rgb(30 35 80 / 0.12), rgb(0 0 0 / 0.5));
+  --shadow-card:
+    0 1px 2px light-dark(rgb(30 35 80 / 0.06), rgb(0 0 0 / 0.45)),
+    0 4px 16px light-dark(rgb(30 35 80 / 0.08), transparent);
+}
+
+/* dark: utilities follow the same rule as the colours: a pinned theme wins, else the system. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme="light"]),
+      :root:not([data-theme="light"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
+/* Screen widths from the design system: phone column, focused task column, wide app (>=1024px). */
+@utility frame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 28rem;
+  @media (width >= 40rem) {
+    max-width: 36rem;
+  }
+}
+@utility frame-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 28rem;
+  @media (width >= 40rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 75rem;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html {
-  background: var(--color-canvas);
+  background: var(--color-surface);
 }
 
 body {

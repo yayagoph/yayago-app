@@ -15,8 +15,8 @@ import {
 import type { BookingStatus } from "@/domain/types";
 
 const STATUS_STYLE: Record<BookingStatus, string> = {
-  pending: "bg-[#fdf0d8] text-[#8a5a12]",
-  accepted: "bg-sage-100 text-sage-700",
+  pending: "bg-warn-soft text-warn",
+  accepted: "bg-brand-100 text-brand-700",
   declined: "bg-heart/10 text-heart",
   cancelled: "bg-mist text-ink-faint",
 };
@@ -30,7 +30,7 @@ export function BookingsList() {
   if (bookings.length === 0) {
     return (
       <Card className="p-8 text-center">
-        <CalendarDays className="text-sage-400 mx-auto size-10" aria-hidden />
+        <CalendarDays className="text-brand-400 mx-auto size-10" aria-hidden />
         <p className="mt-3 font-bold">No bookings yet</p>
         <p className="text-ink-soft mt-1 text-sm">
           Find a yaya you like and send a booking request. It will show up here.
@@ -47,7 +47,7 @@ export function BookingsList() {
       {newId && bookings.some((b) => b.id === newId) && (
         <p
           role="status"
-          className="bg-sage-100 text-sage-700 mb-4 flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium"
+          className="bg-brand-100 text-brand-700 mb-4 flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium"
         >
           <CheckCircle2 className="size-5 shrink-0" aria-hidden />
           Request sent! The yaya usually replies within a few hours.
@@ -59,7 +59,7 @@ export function BookingsList() {
           if (!yaya) return null;
           return (
             <li key={b.id}>
-              <Card className={cx(b.id === newId && "ring-sage-300 ring-2")}>
+              <Card className={cx(b.id === newId && "ring-brand-300 ring-2")}>
                 <div className="flex items-start gap-3">
                   <Link href={`/yayas/${yaya.id}`}>
                     <YayaAvatar
@@ -73,7 +73,7 @@ export function BookingsList() {
                       <p className="truncate font-bold">{yaya.name}</p>
                       <span
                         className={cx(
-                          "rounded-full px-2.5 py-1 text-[11px] font-bold",
+                          "rounded-full px-2.5 py-1 text-xs font-bold",
                           STATUS_STYLE[b.status],
                         )}
                       >
@@ -117,7 +117,7 @@ export function BookingsList() {
                         onClick={() =>
                           repository.setBookingStatus(b.id, "accepted")
                         }
-                        className="text-ink-faint hover:text-ink-soft ml-auto rounded-full px-3 py-2 text-[11px] font-medium underline decoration-dotted"
+                        className="text-ink-faint hover:text-ink-soft ml-auto rounded-full px-3 py-2 text-xs font-medium underline decoration-dotted"
                         title="Preview only: pretend the yaya accepted"
                       >
                         Demo: yaya accepts

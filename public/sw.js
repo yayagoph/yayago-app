@@ -1,9 +1,10 @@
 // Yayago service worker: makes the app shell available offline.
 // Bump VERSION to invalidate old caches after a deploy that changes cached routes.
-const VERSION = "v1";
+const VERSION = "v4";
 const CACHE = `yayago-${VERSION}`;
 
 const PRECACHE = [
+  "/theme-init.js",
   "/",
   "/welcome",
   "/onboarding",
@@ -13,6 +14,8 @@ const PRECACHE = [
   "/profile",
   "/manifest.webmanifest",
   "/icons/icon.svg",
+  "/brand/yayago-light.svg",
+  "/brand/yayago-dark.svg",
   "/icons/icon-192.png",
   ...Array.from({ length: 12 }, (_, i) => `/avatars/${i + 1}.svg`),
 ];
